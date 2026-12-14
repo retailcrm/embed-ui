@@ -14,8 +14,10 @@ export default defineConfig({
       '@omnicajs/vue-remote/remote',
       'fast-deep-equal',
       '@retailcrm/image-preview',
-      'date-fns',
-      'date-fns/locale',
+      'date-fns/format',
+      'date-fns/locale/en-GB',
+      'date-fns/locale/es',
+      'date-fns/locale/ru',
     ],
   },
   server: {
