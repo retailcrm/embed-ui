@@ -2,9 +2,10 @@ import type { Locale } from '@/common/components/date'
 
 import { getCurrentInstance } from 'vue'
 
-import { enGB, es } from 'date-fns/locale'
-import { format } from 'date-fns'
-import { ru } from 'date-fns/locale'
+import { enGB } from 'date-fns/locale/en-GB'
+import { es } from 'date-fns/locale/es'
+import { format } from 'date-fns/format'
+import { ru } from 'date-fns/locale/ru'
 
 export const formatDateLat = (date: Date | string) => format(date, 'dd/MM/yyyy', { locale: enGB })
 export const formatDateEn = formatDateLat
