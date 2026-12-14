@@ -3,9 +3,10 @@ import type { UiCalendarProperties } from '@/common/components/calendar'
 import type { UiPopperProperties } from '@/common/components/popper'
 import type { UiTextboxProperties } from '@/common/components/textbox'
 
-import { enGB, es } from 'date-fns/locale'
-import { format } from 'date-fns'
-import { ru } from 'date-fns/locale'
+import { enGB } from 'date-fns/locale/en-GB'
+import { es } from 'date-fns/locale/es'
+import { format } from 'date-fns/format'
+import { ru } from 'date-fns/locale/ru'
 
 import { isDate, isDateArray } from '@/common/components/calendar'
 import { isDateValid } from '@/common/components/calendar'

@@ -8,7 +8,7 @@
 import type { Locale } from '@/common/components/date'
 import type { PropType } from 'vue'
 
-import { formatISO } from 'date-fns'
+import { formatISO } from 'date-fns/formatISO'
 
 import { useElementRef } from '@/host/composables'
 
