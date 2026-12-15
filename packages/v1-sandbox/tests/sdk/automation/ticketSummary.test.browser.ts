@@ -62,6 +62,8 @@ test('runs ticket actions through worker RPC, updates subscriptions, and restore
   runtime.patchContext('ticket/view:settings', { editable: false })
   await expect.poll(() => (screen.getByRole('button', { name: 'Edit ticket' }) as HTMLButtonElement).disabled).toBe(true)
   await runtime.runWidget('ticket/view:issues.after')
+  // Wait for the new widget to initialize its context before sending an update.
+  await screen.findByRole('heading', { name: 'Ticket 124C' })
   runtime.patchContext('ticket/view', { number: '125C' })
   await expect.element(await screen.findByRole('heading', { name: 'Ticket 125C' })).toBeVisible()
 })
