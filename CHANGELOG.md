@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.34
+
+### Bug Fixes
+
+* **v1-contexts:** Internal imports removed from context declarations ([6a51f72](https://github.com/retailcrm/embed-ui/commit/6a51f72257a5a646acbea78e27494c373efaab41))
+
+### Performance Improvements
+
+* **v1-components:** Narrowed date-fns imports in date components and formatters ([7139b0a](https://github.com/retailcrm/embed-ui/commit/7139b0a2c7ef4656b4cb31da31eafbd1b0cb2800))
+
 ## 0.9.33
 
 ### Features
