@@ -15,7 +15,7 @@ on:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
 
     steps:
@@ -99,7 +99,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
 
   storybook:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: release
 
     steps:
@@ -128,7 +128,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
 
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: storybook
 
     steps:
