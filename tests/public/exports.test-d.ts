@@ -8,6 +8,9 @@ import type {
   Schema as TicketEditSettingsSchema,
 } from '@retailcrm/embed-ui-v1-contexts/types/ticket/edit-settings'
 import type {
+  useActions as useOrderActions,
+} from '@retailcrm/embed-ui-v1-contexts/remote/order/card'
+import type {
   useActions as useTicketEditorActions,
   useContext as useTicketEditor,
 } from '@retailcrm/embed-ui-v1-contexts/remote/ticket/edit'
@@ -18,6 +21,9 @@ import type {
 import type {
   SchemaList as ContextSchemaList,
 } from '@retailcrm/embed-ui-v1-contexts/types'
+import type {
+  CreateOrderItemInput,
+} from '@retailcrm/embed-ui-v1-contexts/types/order/card'
 import type { CustomerType } from '@retailcrm/embed-ui-v1-types/domain'
 import type { Field } from '@retailcrm/embed-ui-v1-types/context'
 import type {
@@ -70,6 +76,14 @@ test('resolves the public declarations through package exports', () => {
   expectTypeOf<ReturnType<typeof useTicketActions>['createComment']>().returns.toEqualTypeOf<Promise<number>>()
   expectTypeOf<TypeOf<TicketViewSchema['customer.type']>>().toEqualTypeOf<CustomerType>()
   expectTypeOf<TypeOf<TicketViewSchema['customer.type']>>().toEqualTypeOf<TypeOf<OrderCardSchema['customer.type']>>()
+})
+
+test('preserves the public order action arguments and asynchronous results', () => {
+  type OrderActions = ReturnType<typeof useOrderActions>
+
+  expectTypeOf<OrderActions['createItem']>().parameters.toEqualTypeOf<[CreateOrderItemInput]>()
+  expectTypeOf<OrderActions['createItem']>().returns.toEqualTypeOf<Promise<number>>()
+  expectTypeOf<OrderActions['removeItem']>().returns.toEqualTypeOf<Promise<void>>()
 })
 
 test('preserves ticket readonly and action argument checks through public declarations', () => {
