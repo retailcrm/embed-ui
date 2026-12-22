@@ -1,7 +1,7 @@
 {
   "name": "@retailcrm/embed-ui",
   "type": "module",
-  "version": "0.9.35",
+  "version": "0.9.36",
   "description": "API and components for creating RetailCRM UI extensions",
   "repository": {
     "type": "git",
