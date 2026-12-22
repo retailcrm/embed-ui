@@ -22,6 +22,7 @@ This file defines practical instructions for working in the `@retailcrm/embed-ui
 - Workspace package names may differ from folder names, but commit scopes in this repository are based on workspace folder names.
 
 ## Local Environment Prerequisites
+- Use the latest Node.js 22.x patch or Node.js 24.15.0 to install dependencies, build, and run tests, matching GitHub Actions.
 - Yarn version is `4.12.0` (see `packageManager` in `package.json` and `yarnPath` in `.yarnrc.yml`).
 - Package manager mode is `node-modules` (see `.yarnrc.yml`).
 - Local Yarn config is generated from `.yarnrc.dist.yml` using:
