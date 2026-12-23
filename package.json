@@ -106,7 +106,7 @@
     "globals": "^16.5.0",
     "jsdom": "^27.3.0",
     "pinia": "^2.2.8",
-    "semver": "^7.7.3",
+    "semver": "^7.8.6",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.49.0",
@@ -130,7 +130,8 @@
     "minimatch@npm:^9.0.4": "^11.0.8",
     "minimatch@npm:^10.1.1": "^11.0.8",
     "minimatch@npm:^10.2.2": "^11.0.8",
-    "qs": "^6.16.0"
+    "qs": "^6.16.0",
+    "semver@npm:~7.5.4": "^7.8.6"
   },
   "publishConfig": {
     "access": "public"
