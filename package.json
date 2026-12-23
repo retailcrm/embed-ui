@@ -93,8 +93,9 @@
     "@types/yargs": "^17.0.35",
     "@vitejs/plugin-vue": "^6.0.2",
     "@vitest/coverage-istanbul": "5.1.2",
+    "@vue/compiler-dom": "^3.5.42",
     "@vue/language-server": "^3.1.8",
-    "@vue/test-utils": "^2.4.6",
+    "@vue/test-utils": "^2.6.0",
     "chalk": "^5.3.0",
     "eslint": "^9.39.1",
     "eslint-plugin-import": "^2.32.0",
@@ -119,7 +120,7 @@
   "resolutions": {
     "ajv@npm:^6.12.4": "6.15.0",
     "css-what@npm:^6.1.0": "^8.1.0",
-    "glob@npm:^13.0.0": "^14.0.6",
+    "editorconfig@npm:3.0.2/minimatch": "^11.0.8",
     "glob@npm:^13.0.3": "^14.0.6",
     "glob@npm:^13.0.6": "^14.0.6",
     "handlebars": "^4.7.9",
@@ -131,7 +132,8 @@
     "minimatch@npm:^10.1.1": "^11.0.8",
     "minimatch@npm:^10.2.2": "^11.0.8",
     "qs": "^6.16.0",
-    "semver@npm:~7.5.4": "^7.8.6"
+    "semver@npm:~7.5.4": "^7.8.6",
+    "svgo@npm:3.3.5/css-select": "^7.0.0"
   },
   "publishConfig": {
     "access": "public"
