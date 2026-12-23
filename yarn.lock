@@ -2182,14 +2182,14 @@ __metadata:
     "@retailcrm/embed-ui-v1-contexts": "npm:^0.9.35"
     "@retailcrm/embed-ui-v1-types": "npm:^0.9.35"
     "@retailcrm/image-preview": "npm:^1.0.2"
-    "@vitest/browser": "npm:4.1.12"
-    "@vitest/browser-playwright": "npm:4.1.12"
+    "@vitest/browser": "npm:5.1.2"
+    "@vitest/browser-playwright": "npm:5.1.2"
     date-fns: "npm:^4.1.0"
     playwright: "npm:1.58.2"
     tsx: "npm:^4.21.0"
     vite: "npm:^7.3.8"
     vite-plugin-dts: "npm:^4.5.4"
-    vitest: "npm:4.1.12"
+    vitest: "npm:5.1.2"
   peerDependencies:
     "@omnicajs/vue-remote": ^0.2.26
     "@remote-ui/rpc": ^1.4

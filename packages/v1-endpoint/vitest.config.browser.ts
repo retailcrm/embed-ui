@@ -24,6 +24,7 @@ export default defineConfig({
     watch: null,
   },
   test: {
+    attachmentsDir: 'artifacts/playwright/screenshots',
     fileParallelism: false,
     name: '@retailcrm/embed-ui-v1-endpoint:browser',
     include: ['tests/**/*.test.browser.ts'],
