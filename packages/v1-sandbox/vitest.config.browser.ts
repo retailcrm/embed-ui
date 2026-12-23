@@ -16,6 +16,7 @@ export default mergeConfig(basic, defineConfig({
     watch: null,
   },
   test: {
+    attachmentsDir: 'artifacts/browser/screenshots',
     fileParallelism: false,
     name: '@retailcrm/embed-ui-v1-sandbox:browser',
     include: ['tests/**/*.test.browser.ts'],
