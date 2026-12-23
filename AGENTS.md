@@ -33,6 +33,15 @@ make .yarnrc.yml
 yarn install
 ```
 
+## Yarn, Dependencies, and Resolutions
+
+- Use the repository's pinned Yarn version. Change direct dependencies in the workspace that owns them, update the shared `yarn.lock` with Yarn, and review the manifest and lockfile diffs together. Keep unrelated dependency churn out of the change.
+- Use `yarn why -R <package>` to identify the affected consumers. Check their declared ranges and prefer a compatible upstream update, including an update to the parent package that introduces the transitive dependency.
+- Treat root `resolutions` as temporary workarounds when an upstream fix cannot be adopted in the current change. An override outside a parent's declared range bypasses its compatibility contract and creates technical debt. The forced version can cause runtime errors or subtle behavior changes in paths the tests do not cover.
+- Scope each override to the affected parent or exact requested range. Set a lower bound that excludes known vulnerable versions. Record the reason and removal condition in the change description, and remove unused rules or rules superseded by an upstream fix.
+- Before forcing a version outside a declared range, verify the API and behavior each affected consumer relies on. Check exports, call signatures, options, and Node.js support, then exercise the relevant build, test, CLI, or release path. Verify compatibility independently of the lockfile and audit checks.
+- Verify lockfile consistency with `yarn install --immutable --check-resolutions`. After security updates, rerun `yarn npm audit --all --recursive`. When release tooling or its dependencies change, verify the full intended diff with `yarn release:dry`.
+
 ## Running Checks
 
 ### Local Path (without Docker)
