@@ -1,7 +1,7 @@
 {
   "name": "@retailcrm/embed-ui-v1-sandbox",
   "type": "module",
-  "version": "0.9.35",
+  "version": "0.9.36",
   "description": "Sandbox host emulator for previewing and testing RetailCRM UI extensions",
   "license": "MIT",
   "author": "RetailDriverLLC <integration@retailcrm.ru>",
