@@ -2161,7 +2161,7 @@ __metadata:
     typescript: "npm:^5.9.3"
     vite: "npm:^7.3.8"
     vite-plugin-dts: "npm:^4.5.4"
-    vitest: "npm:4.1.12"
+    vitest: "npm:5.1.2"
     vue: "npm:^3.5.42"
   peerDependencies:
     "@remote-ui/rpc": ^1.4
