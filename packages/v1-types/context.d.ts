@@ -239,7 +239,7 @@ export type ActionDescriptor<Fn extends AnyFunction> = {
 }
 
 export type ExtractFunction<T> = T extends {
-    accepts: Predicate<infer A>;
+    accepts: Predicate<infer A extends unknown[]>;
     expects: Predicate<infer R>;
   }
   ? (...args: A) => R
