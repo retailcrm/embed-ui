@@ -17,7 +17,7 @@ export const formatDeclarationFile = (content: string): string => {
   return `${printer.printFile(sourceFile)}\n`
 }
 
-export const fixHostDeclarationFile = (content: string): string => formatDeclarationFile(
+export const fixBundledDeclarationFile = (content: string): string => formatDeclarationFile(
   content
     .replace(
       'import { Attrs } from \'vue\';',

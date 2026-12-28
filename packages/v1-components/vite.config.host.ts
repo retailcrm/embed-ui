@@ -7,7 +7,7 @@ import dts from 'vite-plugin-dts'
 import { mergeConfig } from 'vite'
 
 import basic from './vite.config.basic'
-import { fixHostDeclarationFile, formatDeclarationFile } from './vite.dts-format'
+import { fixBundledDeclarationFile, formatDeclarationFile } from './vite.dts-format'
 
 import { dependencies, name, peerDependencies } from './package.json'
 
@@ -60,7 +60,7 @@ export default mergeConfig(basic, defineConfig({
         const declarationPath = resolve(__dirname, './dist/host.d.ts')
         const content = readFileSync(declarationPath, 'utf8')
 
-        writeFileSync(declarationPath, fixHostDeclarationFile(content))
+        writeFileSync(declarationPath, fixBundledDeclarationFile(content))
       },
     }),
   ],

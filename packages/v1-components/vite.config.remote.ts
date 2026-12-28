@@ -5,7 +5,7 @@ import dts from 'vite-plugin-dts'
 import { mergeConfig } from 'vite'
 
 import basic from './vite.config.basic'
-import { formatDeclarationFile } from './vite.dts-format'
+import { fixBundledDeclarationFile } from './vite.dts-format'
 
 import { dependencies, name, peerDependencies } from './package.json'
 
@@ -51,7 +51,7 @@ export default mergeConfig(basic, defineConfig({
 
         return {
           filePath,
-          content: formatDeclarationFile(content),
+          content: fixBundledDeclarationFile(content),
         }
       },
     }),

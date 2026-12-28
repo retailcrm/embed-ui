@@ -1,5 +1,5 @@
 import type { RemoteProperties } from '@/remote/scaffolding'
-import type { SchemaType } from '@omnicajs/vue-remote/dist/remote'
+import type { SchemaType } from '@omnicajs/vue-remote/remote'
 
 import type {
   SerializedEvent,
