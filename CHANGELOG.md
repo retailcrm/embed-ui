@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.39
+
+### Bug Fixes
+
+* **v1-contexts:** Published entry points corrected ([48fee30](https://github.com/retailcrm/embed-ui/commit/48fee30b5573850afd032487cd4bee91ab8345a7))
+* **v1-endpoint:** CommonJS chunk extensions corrected ([ba8e124](https://github.com/retailcrm/embed-ui/commit/ba8e124baf26c6f64ca7d79077528b7e3ecb84fa))
+* **v1-sandbox:** CommonJS chunk extensions corrected ([62221a4](https://github.com/retailcrm/embed-ui/commit/62221a4ec7c5e286c6085a6e448d4280fe3cbd61))
+* **v1-types:** Action argument inference constrained to tuples ([d013b15](https://github.com/retailcrm/embed-ui/commit/d013b1504c1ebc0bcecdbf742cf7c1b9c392d3d2))
+* **v1-components:** Public remote declarations corrected ([1762e93](https://github.com/retailcrm/embed-ui/commit/1762e930814c88ac092c2dc4ad418604409155bb))
+* Public extension declarations corrected ([c176da7](https://github.com/retailcrm/embed-ui/commit/c176da78d934027eb4fd06ddd58a43a99f88f7d6))
+
 ## 0.9.38
 
 ## 0.9.37
