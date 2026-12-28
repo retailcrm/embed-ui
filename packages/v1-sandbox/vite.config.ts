@@ -49,7 +49,6 @@ export default mergeConfig(basic, defineConfig({
     rollupOptions: {
       external: id => isPackageExternal(id),
       output: {
-        chunkFileNames: '[name].[format].js',
         exports: 'named',
       },
     },
