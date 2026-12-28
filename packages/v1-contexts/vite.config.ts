@@ -49,7 +49,6 @@ export default mergeConfig(basic, defineConfig({
         exports: 'named',
         dir: path.join(__dirname, '/dist'),
         globals: { vue: 'Vue' },
-        chunkFileNames: '[name].[format].js',
       },
     },
   },

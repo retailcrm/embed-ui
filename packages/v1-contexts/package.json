@@ -49,7 +49,7 @@
       "types": "./dist/remote/user/current.d.ts",
       "import": "./dist/remote/user/current.js",
       "require": "./dist/remote/user/current.cjs",
-      "default": "./dist/uremote/ser/current.js"
+      "default": "./dist/remote/user/current.js"
     },
     "./remote/ticket/*": {
       "types": "./dist/remote/ticket/*.d.ts",
