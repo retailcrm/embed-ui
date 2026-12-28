@@ -7,8 +7,12 @@
         :aria-expanded="showCalendar ? 'true' : 'false'"
         :aria-haspopup="'dialog'"
         :aria-readonly="readonly ? 'true' : 'false'"
-        class="ui-v1-date-picker"
+        :class="{
+            'ui-v1-date-picker': true,
+            'ui-v1-date-picker_custom-trigger': $slots['trigger'],
+        }"
         role="combobox"
+        :style="$slots['trigger'] ? undefined : triggerStyle"
         v-bind="$attrs"
         @mousedown="onTriggerMouseDown"
     >
@@ -30,6 +34,7 @@
             :disabled="disabled"
             :readonly="readonly"
             v-bind="resolvedTextboxOptions"
+            :width="WIDTH.FLUID"
             class="ui-v1-date-picker__trigger"
             @focus="open"
             @keydown="onTextboxKeydown"
@@ -165,10 +170,12 @@ import {
   normalizeDateRange,
   normalizeQuickDate,
 } from '@/common/components/date-picker'
+import { normalizeWidth } from '@/common/components/width'
 import { omit } from '@/common/utils'
 import { sortDates } from '@/common/components/calendar'
 import { SYNCHRONIZATION } from '@/common/components/date-picker'
 import { TYPE } from '@/common/components/calendar'
+import { WIDTH } from '@/common/components/width'
 
 import _i18n from './i18n'
 
@@ -332,9 +339,15 @@ const resolvedPlacement = computed(() => props.placement as Side | `${Side}-${Al
 const showCalendar = ref(false)
 const view = ref<QuickDate>(normalizeQuickDate(props.value))
 
+const triggerStyle = computed(() => ({
+  width: props.textboxOptions.width === WIDTH.FIT
+    ? 'fit-content'
+    : normalizeWidth(props.textboxOptions.width) ?? undefined,
+}))
+
 const resolvedTextboxOptions = computed(() => omit(
   props.textboxOptions,
-  ['id', 'value', 'placeholder', 'clearable', 'disabled', 'readonly', 'active']
+  ['id', 'value', 'placeholder', 'clearable', 'disabled', 'readonly', 'active', 'width']
 ))
 
 const resolvedPopperOptions = computed(() => omit(

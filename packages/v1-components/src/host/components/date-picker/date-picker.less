@@ -7,6 +7,16 @@
 .ui-v1-date-picker {
   .reset-box-sizing();
   display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+
+  &_custom-trigger {
+    width: fit-content;
+  }
+
+  & > &__trigger {
+    display: flex;
+  }
 
   &__icon {
     color: @grey-700;
