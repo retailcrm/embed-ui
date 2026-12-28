@@ -52,7 +52,6 @@ export default mergeConfig(basic, defineConfig({
       output: {
         exports: 'named',
         dir: path.join(__dirname, '/dist'),
-        chunkFileNames: '[name].[format].js',
       },
     },
     minify: false,
