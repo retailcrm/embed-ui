@@ -17,6 +17,8 @@ import type {
   ContextStoreDefinition,
 } from '@retailcrm/embed-ui-v1-contexts/remote'
 
+import type { CustomContextStore } from '@retailcrm/embed-ui-v1-contexts/remote/custom'
+
 import type { Router } from '@omnicajs/symfony-router'
 
 import type {
@@ -75,13 +77,7 @@ export declare const useCustomField: <
   ? WritableComputedRef<TypeOfCustom<K> | null, TypeOfCustom<K>>
   : ComputedRef<TypeOfCustom<K> | null>
 
-export declare const useHost = () => RemoteCallable<Callable>
-
-declare module 'pinia' {
-  interface PiniaCustomProperties {
-    endpoint: Endpoint<ContextAccessor & Callable>;
-  }
-}
+export declare const useHost: () => RemoteCallable<Callable>
 
 export declare const customerCardSchema: CustomerCardSchema
 export declare const customerCardPhoneSchema: CustomerCardPhoneSchema
