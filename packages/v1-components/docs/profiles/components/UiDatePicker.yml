@@ -96,7 +96,7 @@ rendered_structure:
 geometry:
   layout: inline date input trigger
   root_display: inline-block
-  width_behavior: content-sized by default
+  width_behavior: auto by default, with textboxOptions.width applied to the root and the textbox filling it
 
 behavior:
   notes:
