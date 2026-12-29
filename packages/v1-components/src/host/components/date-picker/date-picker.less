@@ -15,10 +15,12 @@
   }
 
   &__custom-trigger {
-    display: flex;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
 
-    // Keep the trigger's intrinsic width for fit-content, then fill the resolved wrapper width.
-    & > :only-child {
+    // Fill each column even when a slotted element declares its own width.
+    & > * {
       min-width: 100%;
       max-width: 100%;
     }

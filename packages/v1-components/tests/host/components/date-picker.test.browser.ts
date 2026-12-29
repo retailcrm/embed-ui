@@ -129,6 +129,46 @@ test('stretches a custom trigger to the field width and anchors the calendar to 
   expect(Math.abs(calendarCenter - buttonCenter)).toBeLessThan(2)
 })
 
+test('shares the field width between custom trigger elements and centers their calendar', async () => {
+  mountInGrid(() => h(UiDatePicker, { style: 'width: 60%' }, {
+    trigger: () => [
+      h('button', { style: 'width: 110px' }, 'Start date'),
+      h('button', { style: 'width: 220px' }, 'End date'),
+    ],
+  }))
+
+  const field = page.getByRole('combobox')
+  const fieldBounds = field.element().getBoundingClientRect()
+  const start = page.getByRole('button', { name: 'Start date' })
+  const end = page.getByRole('button', { name: 'End date' })
+  const startBounds = start.element().getBoundingClientRect()
+  const endBounds = end.element().getBoundingClientRect()
+
+  expect(fieldBounds.width).toBe(360)
+  expect(startBounds.width).toBe(180)
+  expect(endBounds.width).toBe(180)
+  expect(startBounds.left).toBe(fieldBounds.left)
+  expect(endBounds.right).toBe(fieldBounds.right)
+
+  const calendar = page.getByRole('dialog')
+  const groupCenter = (startBounds.left + endBounds.right) / 2
+  const calendarCenter = () => {
+    const bounds = calendar.element().getBoundingClientRect()
+    return bounds.left + bounds.width / 2
+  }
+
+  await start.click()
+  await expect.element(calendar).toBeVisible()
+  expect(Math.abs(calendarCenter() - groupCenter)).toBeLessThan(2)
+
+  await start.click()
+  await expect.element(field).toHaveAttribute('aria-expanded', 'false')
+
+  await end.click()
+  await expect.element(calendar).toBeVisible()
+  expect(Math.abs(calendarCenter() - groupCenter)).toBeLessThan(2)
+})
+
 test('flips the calendar above the field and follows it on scroll', async () => {
   const scrollport = document.createElement('div')
   scrollport.style.cssText = 'height: 690px; overflow: auto; padding-left: 160px'
