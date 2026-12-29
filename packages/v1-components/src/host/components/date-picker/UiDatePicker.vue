@@ -18,6 +18,7 @@
     >
         <span
             v-if="$slots['trigger']"
+            class="ui-v1-date-picker__custom-trigger"
             @click="toggle"
         >
             <slot name="trigger" />
