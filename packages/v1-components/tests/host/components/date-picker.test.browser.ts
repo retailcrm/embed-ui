@@ -101,10 +101,32 @@ test('centers the calendar under a custom trigger in a wide grid cell', async ()
   const buttonBounds = button.element().getBoundingClientRect()
   const calendarBounds = calendar.element().getBoundingClientRect()
 
+  expect(buttonBounds.width).toBe(140)
   const buttonCenter = buttonBounds.left + buttonBounds.width / 2
   const calendarCenter = calendarBounds.left + calendarBounds.width / 2
   expect(Math.abs(calendarCenter - buttonCenter)).toBeLessThan(2)
   expect(Math.abs(calendarBounds.top - buttonBounds.bottom - 8)).toBeLessThan(2)
+})
+
+test('stretches a custom trigger to the field width and anchors the calendar to it', async () => {
+  mountInGrid(() => h(UiDatePicker, { style: 'width: 60%' }, {
+    trigger: () => h('button', { style: 'width: 140px' }, 'Choose date'),
+  }))
+
+  const fieldBounds = page.getByRole('combobox').element().getBoundingClientRect()
+  const button = page.getByRole('button', { name: 'Choose date' })
+  await button.click()
+
+  const calendar = page.getByRole('dialog')
+  await expect.element(calendar).toBeVisible()
+  const buttonBounds = button.element().getBoundingClientRect()
+  const calendarBounds = calendar.element().getBoundingClientRect()
+
+  expect(buttonBounds.width).toBe(360)
+  expect(buttonBounds.left).toBe(fieldBounds.left)
+  const buttonCenter = buttonBounds.left + buttonBounds.width / 2
+  const calendarCenter = calendarBounds.left + calendarBounds.width / 2
+  expect(Math.abs(calendarCenter - buttonCenter)).toBeLessThan(2)
 })
 
 test('flips the calendar above the field and follows it on scroll', async () => {
