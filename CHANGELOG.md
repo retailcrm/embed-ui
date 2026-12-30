@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.40
+
+### Bug Fixes
+
+* **v1-components:** UiDatePicker field and calendar geometry aligned ([78cc89a](https://github.com/retailcrm/embed-ui/commit/78cc89a98ee701fa2940ed97b9e74ab0595cf4f7))
+* **v1-components:** UiDatePicker custom trigger width aligned ([451517e](https://github.com/retailcrm/embed-ui/commit/451517e8daa6b66bbc0bffd120cbf1f92e84a971))
+* **v1-components:** UiDatePicker trigger elements sized evenly ([eb0d89e](https://github.com/retailcrm/embed-ui/commit/eb0d89e5349065977314f06fd74a8ce7a7669ab0))
+
 ## 0.9.39
 
 ### Bug Fixes
